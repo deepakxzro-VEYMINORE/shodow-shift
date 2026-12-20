@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>INVICTUS — SHADOW SHIFT</title>
+    <meta
+      name="description"
+      content="INVICTUS — SHADOW SHIFT is a 3D dimension-shifting action-platformer. Shift between the Light and Shadow realms to solve spatial puzzles, defeat Guardians, and restore the Meridian Core."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="Shadow Shift" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Shadow Shift" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="INVICTUS — SHADOW SHIFT" />
+    <meta
+      property="og:description"
+      content="Two overlapping realities. One shift beneath your feet. A 3D dimension-shifting action-platformer."
+    />
+    <meta property="og:image" content="./icons/icon-512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="INVICTUS — SHADOW SHIFT" />
+    <meta
+      name="twitter:description"
+      content="Two overlapping realities. One shift beneath your feet."
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #070b14;
+        color: #e8eefc;
+        overflow: hidden;
+        overscroll-behavior: none;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(102, 234, 255, 0.11), transparent 46%),
+          radial-gradient(circle at 42% 58%, rgba(155, 92, 255, 0.12), transparent 50%),
+          #070b14;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #boot-splash.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #boot-splash .boot-mark {
+        width: 86px;
+        height: 86px;
+        animation: bootFloat 2.2s ease-in-out infinite;
+        filter: drop-shadow(0 0 22px rgba(102, 234, 255, 0.35));
+      }
+      #boot-splash .boot-title {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.42em;
+        color: #f2f7ff;
+        text-indent: 0.42em;
+      }
+      #boot-splash .boot-sub {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        color: #7f8aa6;
+        text-indent: 0.3em;
+      }
+      #boot-splash .boot-bar {
+        width: 168px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.18);
+        overflow: hidden;
+      }
+      #boot-splash .boot-bar::after {
+        content: "";
+        display: block;
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #66eaff, #b77bff);
+        animation: bootSlide 1.15s ease-in-out infinite;
+      }
+      @keyframes bootFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+      @keyframes bootSlide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(240%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .boot-mark,
+        #boot-splash .boot-bar::after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-splash" role="status" aria-live="polite" aria-label="Loading INVICTUS Shadow Shift">
+      <svg class="boot-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bootLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9af3ff" />
+            <stop offset="1" stop-color="#4ad6ff" />
+          </linearGradient>
+          <linearGradient id="bootShadow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d6b6ff" />
+            <stop offset="1" stop-color="#8b4dff" />
+          </linearGradient>
+        </defs>
+        <polygon points="32,5 56,32 32,32" fill="url(#bootLight)" />
+        <polygon points="32,59 8,32 32,32" fill="url(#bootShadow)" />
+        <polygon points="32,5 8,32 32,59 56,32" fill="none" stroke="#e2f5ff" stroke-width="1.6" stroke-linejoin="round" />
+        <line x1="32" y1="5" x2="32" y2="59" stroke="#ffffff" stroke-width="1.4" opacity="0.85" />
+      </svg>
+      <div class="boot-title">INVICTUS</div>
+      <div class="boot-sub">SHADOW SHIFT</div>
+      <div class="boot-bar" aria-hidden="true"></div>
+    </div>
+
+    <div id="game-container"></div>
+    <div id="ui-root"></div>
+    <noscript>
+      <p style="padding: 24px; text-align: center">
+        INVICTUS — SHADOW SHIFT requires JavaScript and WebGL to run.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
