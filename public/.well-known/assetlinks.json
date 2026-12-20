@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.shodow_shift_eta.twa",
+      "sha256_cert_fingerprints": [
+        "71:AE:3C:7F:86:E8:F6:C7:BB:82:E9:70:1F:CC:0B:D5:35:F7:E8:71:F3:6F:4F:54:D8:33:D3:28:F1:25:BE:67"
+      ]
+    }
+  }
+]
